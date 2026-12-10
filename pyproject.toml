@@ -1,0 +1,24 @@
+[project]
+name = "penguins-data-project-1"
+version = "0.1.0"
+description = "Containerized ETL pipeline summarizing Palmer Penguins body mass by species and island."
+readme = "README.md"
+authors = [
+    { name = "jpd5kh", email = "jpd5kh@virginia.edu" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+penguins-data-project-1 = "penguins_data_project_1:main"
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
