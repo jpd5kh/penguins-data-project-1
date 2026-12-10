@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -52,8 +53,11 @@ def load(df, path):
 
 def run_pipeline(input_path, output_path):
     """Run finalized pipeline and return summary and the rejected count."""
+    start = time.perf_counter()
     df = extract(input_path)
     summary, rejected = transform(df)
     load(summary, output_path)
+    end = time.perf_counter()
     print(f"Read {len(df)} rows, rejected {rejected}, wrote {len(summary)} groups to {output_path}")
+    print(f"Elapsed time: {end - start:.3f} seconds")
     return summary, rejected

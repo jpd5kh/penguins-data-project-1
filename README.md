@@ -28,7 +28,18 @@ Run all commands from the project root after cloning
 ```bash
 docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/output:/app/output" penguins-etl 
 ```
-Expected printout: Read 344 rows, rejected 2, wrote 5 groups to output/summary.csv.
+Expected printout (the elapsed time will vary slightly between runs):
+```
+Read 344 rows, rejected 2, wrote 5 groups to output/summary.csv
+Elapsed time: 0.004 seconds
+```
+
+### Run Metrics
+Each run prints:
+- **Rows read:** records extracted from the input CSV
+- **Rows rejected:** rows dropped because body mass is missing
+- **Groups written:** species/island rows saved to the output file
+- **Elapsed time:** total time for extract, transform and load
 
 ## Test
 ```bash
